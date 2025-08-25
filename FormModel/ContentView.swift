@@ -7,18 +7,36 @@
 
 import SwiftUI
 
-struct ContentView: View {
+// MARK: - Model
+@Observable
+class FormModel {
+    var username: String = ""
+}
+
+// MARK: - View
+struct FormView: View {
+    @State private var form = FormModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            Text("Easy Form")
+                .font(.title)
+                .bold()
+            
+            TextField("Enter username", text: $form.username)
+                .textFieldStyle(.roundedBorder)
+                .padding(.horizontal)
+            
+            Button("Submit") {
+                print("username: \(form.username)")
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(form.username.isEmpty)
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    FormView()
 }
